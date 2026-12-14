@@ -21,7 +21,8 @@ a{color:var(--accent)}
 <p><strong>시행일: 2026년 11월 20일</strong> · 앱 버전 1.0 이상 · 패키지명 <code>com.seanandbo.app.seoulbus</code></p>
 <p>버스 언제와?(이하 "앱")는 서울 시내버스 도착 정보를 보여주는 앱입니다. 이 앱은 <strong>회원가입·로그인이 없고, 개발자가 운영하는 서버도 없습니다. 개발자는 이름·이메일·전화번호·위치 등 이용자를 직접 식별하는 정보를 수집하지 않으며, 앱이 비정상 종료될 때의 오류 정보만 Google의 Firebase Crashlytics를 통해 수집합니다.</strong> 이 문서는 앱이 기기에 무엇을 저장하고, 어떤 정보를 외부로 보내는지 있는 그대로 설명합니다.</p>
 <h2>1. 개발자가 수집하는 정보</h2>
-<p>앱은 이름, 이메일, 전화번호, 계정 정보, 위치 정보, 광고 ID, 연락처, 사진, 결제 정보를 요청하거나 수집하지 않습니다. 다만 앱의 오류를 파악하고 고치기 위해 4항의 <strong>오류 정보</strong>를 수집합니다. 앱이 요구하는 권한은 인터넷 접근(<code>INTERNET</code>)과 네트워크 상태 확인(<code>ACCESS_NETWORK_STATE</code>)뿐이며, 위치 권한은 사용하지 않습니다.</p>
+<p>앱은 이름, 이메일, 전화번호, 계정 정보, 광고 ID, 연락처, 사진, 결제 정보를 요청하거나 수집하지 않습니다. 다만 앱의 오류를 파악하고 고치기 위해 4항의 <strong>오류 정보</strong>를 수집합니다. 앱이 요구하는 권한은 인터넷 접근(<code>INTERNET</code>)과 네트워크 상태 확인(<code>ACCESS_NETWORK_STATE</code>), 그리고 선택 권한인 위치(<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)와 알림(<code>POST_NOTIFICATIONS</code>)입니다. 알림 권한은 승차·하차 알림을 보여주는 데에만 쓰이며, 알림이 동작하는 동안 앱은 포그라운드 서비스로 도착 정보와 버스 위치를 조회합니다(3항과 같은 TOPIS 요청).</p>
+<p><strong>위치 정보:</strong> 이용자가 홈 화면의 '내 주변 정류장'에서 위치 권한을 허용한 경우에만, 앱을 사용하는 동안 현재 위치를 확인해 앱에 내장된 정류장 좌표와의 거리를 계산합니다. 위치는 기기 안에서 계산에만 쓰이고 저장되지 않으며, 개발자·서울시 TOPIS·Firebase를 포함한 어디에도 전송되지 않습니다. 위치 권한을 허용하지 않아도 다른 기능은 모두 사용할 수 있고, 권한은 기기 설정에서 언제든 철회할 수 있습니다.</p>
 <h2>2. 기기에만 저장되는 데이터</h2>
 <p>다음 항목은 이용자 기기의 앱 전용 저장 공간에만 저장되며, 개발자에게 전송되지 않습니다.</p>
 <table><thead><tr><th>항목</th><th>목적</th></tr></thead><tbody><tr><td>즐겨찾기한 노선·정류장, 노선+정류장 조합, 상단 고정·정렬 정보</td><td>홈 화면에 즐겨찾기와 도착 정보 표시</td></tr><tr><td>최근 검색한 노선·정류장 기록</td><td>검색 기록 표시</td></tr><tr><td>자동 새로고침 주기 설정</td><td>앱 설정 유지</td></tr></tbody></table>
@@ -57,5 +58,5 @@ a{color:var(--accent)}
 <p>개인정보 관련 문의: <strong>seanandbo8623@gmail.com</strong></p>
 <p>개발자: seanandbo</p>
 <h2>변경 이력</h2>
-<table><thead><tr><th>시행일</th><th>내용</th></tr></thead><tbody><tr><td>2026-11-17</td><td>최초 게시</td></tr><tr><td>2026-11-20</td><td>오류 수집(Firebase Crashlytics) 도입에 따라 1·4·6·7항 수정</td></tr></tbody></table>
+<table><thead><tr><th>시행일</th><th>내용</th></tr></thead><tbody><tr><td>2026-11-17</td><td>최초 게시</td></tr><tr><td>2026-11-20</td><td>오류 수집(Firebase Crashlytics) 도입에 따라 1·4·6·7항 수정</td></tr><tr><td>2026-11-20</td><td>내 주변 정류장 기능(선택적 위치 권한) 추가에 따라 1항 수정</td></tr><tr><td>2026-11-21</td><td>승차·하차 알림(알림 권한, 포그라운드 서비스) 추가에 따라 1항 수정</td></tr></tbody></table>
 </main></body></html>
